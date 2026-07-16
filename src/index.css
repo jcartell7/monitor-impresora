@@ -1,0 +1,764 @@
+/* ===== BASE / TEMA ===== */
+
+*{
+    box-sizing:border-box;
+}
+
+html, body{
+    margin:0;
+    padding:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#root{
+    min-height:100vh;
+}
+
+.dark, .light-theme{
+    min-height:100vh;
+    transition:.3s;
+}
+
+.dark{
+    background:#0b1220;
+    color:#e2e8f0;
+}
+
+.light-theme{
+    background:#f1f5f9;
+    color:#0f172a;
+}
+
+.container{
+    max-width:900px;
+    margin:0 auto;
+    padding:16px;
+}
+
+/* Tarjetas y encabezado en modo claro (por defecto están pensados para oscuro) */
+
+.light-theme .card,
+.light-theme .header{
+    background:#ffffff;
+    border-color:#e2e8f0;
+    box-shadow:0 6px 16px rgba(15,23,42,.08);
+}
+
+.light-theme .card h3,
+.light-theme .gauge-text small,
+.light-theme .sensor-label,
+.light-theme .stat span{
+    color:#64748b;
+}
+
+.light-theme .sensor1-reading,
+.light-theme .stat{
+    background:#f1f5f9;
+}
+
+.light-theme input,
+.light-theme select{
+    background:#f1f5f9;
+    color:#0f172a;
+    border:1px solid #cbd5e1;
+}
+
+.light-theme .icon-button{
+    background:#e2e8f0;
+    color:#0f172a;
+}
+
+.light-theme .icon-button:hover{
+    background:#cbd5e1;
+}
+
+/* ===== WIFI ===== */
+
+.wifi-container{
+    display:flex;
+    align-items:flex-end;
+    gap:4px;
+    height:35px;
+    margin:10px 0;
+}
+
+.wifi-bar{
+    width:8px;
+    background:#334155;
+    border-radius:4px;
+    transition:0.3s;
+}
+
+.wifi-bar:nth-child(1){
+    height:8px;
+}
+
+.wifi-bar:nth-child(2){
+    height:15px;
+}
+
+.wifi-bar:nth-child(3){
+    height:22px;
+}
+
+.wifi-bar:nth-child(4){
+    height:30px;
+}
+
+.wifi-bar.active{
+    background:#22c55e;
+}
+
+/* ===== BARRA DE TEMPERATURA ===== */
+
+.temp-bar{
+    width:100%;
+    height:14px;
+    background:#2b2b2b;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+/* ===== MENSAJES ===== */
+
+.warning{
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:15px;
+
+    font-weight:bold;
+
+}
+
+.simulation{
+
+    background:#92400e;
+
+    color:white;
+
+}
+
+.reconnect{
+
+    background:#1d4ed8;
+
+    color:white;
+
+    animation:pulse 1s infinite;
+
+}
+
+.alert-banner{
+
+    background:#b91c1c;
+
+    color:white;
+
+    animation:pulse 1s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{opacity:.5;}
+
+    50%{opacity:1;}
+
+    100%{opacity:.5;}
+
+}
+
+
+/* ===== RELÉ ===== */
+
+.relay{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+.relay.on{
+
+    background:#16a34a;
+
+}
+
+.relay.off{
+
+    background:#dc2626;
+
+}
+
+/* ===== CONFIG ===== */
+
+label{
+
+display:block;
+
+margin-top:15px;
+
+font-weight:bold;
+
+}
+
+input,select{
+
+width:100%;
+
+padding:12px;
+
+margin-top:5px;
+
+border-radius:10px;
+
+border:none;
+
+background:#2e2e2e;
+
+color:white;
+
+}
+
+.buttons{
+
+display:flex;
+
+gap:10px;
+
+margin-top:20px;
+
+flex-wrap:wrap;
+
+}
+
+.save{
+
+background:#16a34a;
+
+}
+
+.refresh{
+
+background:#2563eb;
+
+}
+
+.back{
+
+background:#6b7280;
+
+}
+
+.buttons button{
+
+flex:1;
+
+padding:12px;
+
+border:none;
+
+border-radius:10px;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+
+/* ===== HISTORIAL ===== */
+
+.history{
+
+max-height:250px;
+
+overflow-y:auto;
+
+margin-top:15px;
+
+}
+
+.history-item{
+
+padding:12px;
+
+border-radius:10px;
+
+margin-bottom:10px;
+
+}
+
+.history-item.success{
+
+background:#14532d;
+
+}
+
+.history-item.warning{
+
+background:#854d0e;
+
+}
+
+.history-item.error{
+
+background:#7f1d1d;
+
+}
+
+.history-item span{
+
+font-size:12px;
+
+opacity:.8;
+
+}
+
+.history-item p{
+
+margin-top:5px;
+
+}
+
+/* ===== CHART ===== */
+
+.recharts-wrapper{
+
+margin-top:20px;
+
+}
+
+
+/* ===== BOTON ALARMA ===== */
+
+.alarm-btn{
+
+background:#dc2626;
+
+color:white;
+
+padding:12px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+margin-top:15px;
+
+width:100%;
+
+font-weight:bold;
+
+}
+
+.alarm-btn:hover{
+
+background:#991b1b;
+
+}
+
+/* ===== Barra de temperatura ===== */
+
+.temp-bar{
+    width:100%;
+    height:14px;
+    background:#263040;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.temp-fill{
+    height:100%;
+    transition:.5s;
+}
+
+/* ===== TARJETAS ===== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-top:20px;
+}
+
+.card{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 28px rgba(0,0,0,.45);
+}
+
+.card h3{
+    color:#94a3b8;
+    margin-bottom:12px;
+    font-size:15px;
+}
+
+.card h1{
+    font-size:42px;
+    margin:8px 0;
+    font-weight:800;
+}
+
+.card p{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#e2e8f0;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    background:#1e293b;
+
+    border-radius:18px;
+
+    border:1px solid #334155;
+
+    box-shadow:0 6px 20px rgba(0,0,0,.35);
+
+}
+
+.header h1{
+
+    margin:0;
+
+    font-size:24px;
+
+}
+
+.header-info{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:8px;
+
+    flex-wrap:wrap;
+
+    color:#cbd5e1;
+
+    font-size:14px;
+
+}
+
+.header-info span{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+}
+
+.header-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.icon-button{
+
+    width:45px;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:#334155;
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+.icon-button:hover{
+
+    background:#475569;
+
+    transform:scale(1.08);
+
+}
+
+.status{
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+}
+
+.connected{
+
+    background:#166534;
+
+    color:#86efac;
+
+}
+
+.disconnected{
+
+    background:#7f1d1d;
+
+    color:#fca5a5;
+
+}
+
+/* ===== MEDIDOR CIRCULAR ===== */
+
+.gauge{
+
+    position:relative;
+
+    width:150px;
+
+    height:150px;
+
+    margin:auto;
+
+}
+
+.gauge svg{
+
+    transform:rotate(0deg);
+
+}
+
+.gauge-text{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.gauge-text h1{
+
+    margin:0;
+
+    font-size:28px;
+
+}
+
+.gauge-text small{
+
+    color:#94a3b8;
+
+    font-weight:bold;
+
+}
+
+/* ========= CHART V2 ========= */
+
+.recharts-wrapper{
+
+    margin-top:15px;
+
+}
+
+.recharts-cartesian-grid line{
+
+    stroke:#334155;
+
+}
+
+.recharts-tooltip-wrapper{
+
+    font-size:14px;
+
+}
+
+.recharts-default-tooltip{
+
+    background:#1e293b !important;
+
+    border:none !important;
+
+    border-radius:10px !important;
+
+}
+
+.recharts-tooltip-label{
+
+    color:white !important;
+
+}
+
+.recharts-layer text{
+
+    fill:#cbd5e1;
+
+}
+
+/* ===== SENSOR 1 (placa de impresión: temperatura + humedad) ===== */
+
+.sensor1-card{
+    grid-column: span 2;
+}
+
+.sensor-label{
+    color:#94a3b8;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    margin-bottom:14px;
+}
+
+.sensor1-readings{
+    display:flex;
+    gap:24px;
+}
+
+.sensor1-reading{
+    flex:1;
+    text-align:center;
+    background:#0f172a;
+    border-radius:14px;
+    padding:16px 10px;
+}
+
+.sensor1-reading h2{
+    font-size:30px;
+    margin:8px 0 4px;
+    font-weight:800;
+}
+
+.sensor1-reading small{
+    color:#94a3b8;
+    font-weight:600;
+}
+
+/* ===== SENSOR 2 (boquilla: sensor crítico, con alarma) ===== */
+
+.sensor2-card{
+    grid-column: span 2;
+    text-align:center;
+}
+
+/* ===== ESTADÍSTICAS ===== */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+    gap:14px;
+    margin-top:10px;
+}
+
+.stat{
+    background:#0f172a;
+    border-radius:14px;
+    padding:14px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.stat span{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.stat strong{
+    font-size:20px;
+}
+
+/* ===== BLUETOOTH / SEÑAL ===== */
+
+.icon-button.bluetooth-active{
+    background:#2563eb;
+    color:white;
+}
+
+.icon-button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.status.signal-buena{
+    background:#166534;
+    color:#86efac;
+}
+
+.status.signal-regular{
+    background:#854d0e;
+    color:#fde68a;
+}
+
+.status.signal-mala{
+    background:#7f1d1d;
+    color:#fca5a5;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 640px){
+
+    .sensor1-card, .sensor2-card{
+        grid-column: span 1;
+    }
+
+    .sensor1-readings{
+        flex-direction:column;
+        gap:12px;
+    }
+
+}
